@@ -133,7 +133,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
   - Single Node using Docker
 
-      After generating the self signed certificate on a Single Node Using Docker, proceed to install Rancher. For example the command to run is;
+      After generating the self signed certificate on a Single Node Using Docker, proceed to install Rancher. For example the command we run is;
 
       ```bash
       docker run -d --restart=unless-stopped \
@@ -147,14 +147,16 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
   - Using Helm
 
-      After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. 
+      After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
 
-      For example, we run the following command in this tutorial to install rancher. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
+      For example, we run the following commands in this tutorial to install rancher. 
 
       ```bash
-      helm repo add rancher-latest https://releases.rancher.com/server-charts/latest # add repo that contains charts to install rancher
+      # add repo that contains charts to install rancher
+      helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
 
-      helm fetch rancher-latest/rancher # this fetches the latest version of rancher and saves in the pwd as a .tgz file. You can add --version=vx.x.x if you require a specific version
+      # this fetches the latest version of rancher and saves in the pwd as a .tgz file. You can add --version=vx.x.x if you require a specific version
+      helm fetch rancher-latest/rancher 
 
       # Next, render the rancher template with the options you would like to use to install the chart
       helm template rancher ./rancher-<VERSION>.tgz --output-dir . \
@@ -262,7 +264,7 @@ If you are logging into Rancher for the first time, you'll need to enter just th
 ### Accessing the Setup.
 
 15. In order to access the setup from a browser or another VM, the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu. 
-    - Go to the browser and open `https://demoexample.gluu.org` if it's the domain you used in the setup and log in.
+    - Go to the browser, open and log in to `https://demoexample.gluu.org` if it's the domain you used in the setup.
     - Try accessing some gluus endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration`
 
 <!--- [Demonstrate a key functionality (include console commands or focused screenshots).  Be detailed enough for reader to follow the steps.] -->

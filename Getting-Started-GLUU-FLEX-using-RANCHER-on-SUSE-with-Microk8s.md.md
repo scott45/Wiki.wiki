@@ -101,27 +101,12 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
   Option B: Bring Your Own Certificate, Self-signed
   Option C: Bring Your Own Certificate, Signed by a Recognized CA
 
-  We are going to look at aoption A and B in this tutorial.
+  We are going to look at option B in this tutorial.
 
   For more details, please refer to the [official docs](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/)
   ```
 
-  **Option A**:
-
-  - Single Node using Docker
-
-  7. If you are installing Rancher in a development or testing environment where identity verification isn’t a concern, install Rancher using the self-signed certificate that it generates. This installation option omits the hassle of generating a certificate yourself. Log into your host, and use the command below to start a Rancher container:
-
-    ```bash
-    docker run -d --restart=unless-stopped \
-      -p 80:80 -p 443:443 \
-      --privileged \
-      rancher/rancher:latest
-    ```
-
-  **Option B**:
-
-  8. In this step, we generate our own CA signed certificate for our example domain `rancher.my.org`. The Rancher management server is designed to be secure by default and requires SSL/TLS configuration. 
+  7. In this step, we generate our own CA signed certificate for our example domain `rancher.my.org`. The Rancher management server is designed to be secure by default and requires SSL/TLS configuration. 
 
       ```bash
       kubectl create ns cattle-system
@@ -131,23 +116,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       kubectl create secret tls secret --key tls.key --cert tls.crt -n cattle-system
       ```
 
-  - Single Node using Docker
-
-      After generating the self signed certificate on a Single Node Using Docker, proceed to install Rancher. For example the command we run is;
-
-      ```bash
-      docker run -d --restart=unless-stopped \
-        -p 80:80 -p 443:443 \
-        -v /<CERT_DIRECTORY>/<FULL_CHAIN.pem>:/etc/rancher/ssl/cert.pem \
-        -v /<CERT_DIRECTORY>/<PRIVATE_KEY.pem>:/etc/rancher/ssl/key.pem \
-        -v /<CERT_DIRECTORY>/<CA_CERTS.pem>:/etc/rancher/ssl/cacerts.pem \
-        --privileged \
-        rancher/rancher:latest
-      ```
-
-  - Using Helm
-
-      After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
+  8. After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
 
       For example, we run the following commands in this tutorial to install rancher. 
 
@@ -185,12 +154,6 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 ### Accessing the Rancher UI and Logging in.
   
 9. Follow the following steps to acccess the rancher UI in the browser.
-
-    **Option A**:
-    
-    If you installed Rancher using the self-signed certificate that it generates, go to the browser and open `https://rancher.my.org` that you already mapped to the IP running SUSE in `/etc/hosts`
-
-    **Option B**
 
     To use Microk8s ingress that we enabled in the earlier steps, add an ingress to get immediate access to the rancher UI. 
 

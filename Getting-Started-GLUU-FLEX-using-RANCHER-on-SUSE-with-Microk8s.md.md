@@ -138,7 +138,8 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
       ```bash
       kubectl -n cattle-system rollout status deploy/rancher
-
+      
+      # It should show the same count for DESIRED and AVAILABLE.
       kubectl -n cattle-system get deploy rancher
       ```
 

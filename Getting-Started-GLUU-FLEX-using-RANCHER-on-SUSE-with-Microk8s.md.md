@@ -109,6 +109,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
   7. In this step, we generate our own CA signed certificate for our example domain `rancher.my.org`. The Rancher management server is designed to be secure by default and requires SSL/TLS configuration. 
 
       ```bash
+      # namespace to install rancher in. this should always be `cattle-system`
       kubectl create ns cattle-system
 
       openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt -subj "/CN=rancher.my.org/O=rancher.my.org"

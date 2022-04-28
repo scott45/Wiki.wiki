@@ -129,6 +129,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       helm fetch rancher-latest/rancher 
 
       # Next, render the rancher template with the options you would like to use to install the chart
+      # the name of the Rancher installation in the cattle-system namespace should always be rancher
       helm template rancher ./rancher-<VERSION>.tgz --output-dir . \
         --no-hooks \ # prevent files for Helm hooks from being generated
         --namespace cattle-system \
@@ -137,6 +138,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
         --set useBundledSystemChart=true # Use the packaged Rancher system charts
 
       # Finally, install rancher in the cluster
+      # the name of the Rancher installation in the cattle-system namespace should always be rancher
       helm install rancher rancher-latest/rancher \
         --namespace cattle-system \
         --set hostname=rancher.my.org \

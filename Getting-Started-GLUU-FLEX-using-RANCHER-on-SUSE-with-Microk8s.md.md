@@ -123,23 +123,11 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
       ```bash
       # add repo that contains charts to install rancher
-      helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
-
-      # this fetches the latest version of rancher and saves in the pwd as a .tgz file. You can add --version=vx.x.x if you require a specific version
-      helm fetch rancher-latest/rancher 
-
-      # Next, render the rancher template with the options you would like to use to install the chart
-      # the name of the Rancher installation in the cattle-system namespace should always be rancher
-      helm template rancher ./rancher-<VERSION>.tgz --output-dir . \
-        --no-hooks \ # prevent files for Helm hooks from being generated
-        --namespace cattle-system \
-        --set hostname=rancher.my.org \
-        --set ingress.tls.source=secret \
-        --set useBundledSystemChart=true # Use the packaged Rancher system charts
+      helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 
       # Finally, install rancher in the cluster
       # the name of the Rancher installation in the cattle-system namespace should always be rancher
-      helm install rancher rancher-latest/rancher \
+      helm install rancher rancher-stable/rancher \
         --namespace cattle-system \
         --set hostname=rancher.my.org \
         --set bootstrapPassword=admin \

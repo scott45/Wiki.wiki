@@ -83,8 +83,12 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
 5. Install [Helm](https://helm.sh/docs/intro/install/). Run the command listed in the [snap section](https://helm.sh/docs/intro/install/#from-snap)
 
-6. Map the ip of your SUSE VM with domain `rancher.my.org` that we're using in `/etc/hosts`. For example, Run `sudo vim /etc/hosts` on the terminal and add the following mapping.
+   ```bash
+   sudo snap install helm --classic
+   ```  
 
+6. Map the ip of your SUSE VM with domain `rancher.my.org` that we're using in `/etc/hosts`. For example, Run `sudo vim /etc/hosts` on the terminal and add the following mapping.
+   
    ```
    .....
    3.65.27.95 rancher.my.org

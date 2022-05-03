@@ -56,17 +56,32 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       # Be sure to change openSUSE_Leap_15.3 in the repository URL according with your system. E.g. for openSUSE 15.2 use openSUSE_Leap_15.2, for openSUSE Tumbleweed use openSUSE_Tumbleweed
       sudo zypper addrepo --refresh https://download.opensuse.org/repositories/system:/snappy/openSUSE_Leap_15.3 snappy
 
+      # import repo's GPG key
       sudo zypper --gpg-auto-import-keys refresh
+
+      # upgrade the package cache to include the new snappy repository
+      sudo zypper dup --from snappy
 
       sudo zypper install snapd
 
+      # source /etc/profile to have /snap/bin added to PATH
+      source /etc/profile
+
+      # enable and start the snapd service
       sudo systemctl enable --now snapd
 
-      # If you're using Tumbleweed also do:
-      $ sudo systemctl enable --now snapd.apparmor
+      # If you're using Leap 15.3 and Tumbleweed, enable and start the snapd.apparmor service
+      sudo systemctl enable --now snapd.apparmor
 
       # Install MicroK8s
-      $ sudo snap install microk8s --classic --channel=1.23/stable
+      sudo snap install microk8s --classic --channel=1.21
+      sudo usermod -a -G microk8s $USER
+      sudo chown -f -R $USER ~/.kube
+      su - $USER
+
+      # check if it's running
+      microk8s status --wait-ready
+      microk8s kubectl get services
       ```
 
 4. Enable Microk8s services `dns`, `storage`, `registry` and `ingress`.
@@ -129,18 +144,19 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       # add repo that contains charts to install rancher
       helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 
-      # Finally, install rancher in the cluster
-      # the name of the Rancher installation in the cattle-system namespace should always be rancher
+      # Finally, install rancher in the cluster. the name of the Rancher installation in the cattle-system namespace should always be rancher
+      # here providing password `admin` for logging in to the rancher UI
       helm install rancher rancher-stable/rancher \
         --namespace cattle-system \
         --set hostname=rancher.my.org \
-        --set bootstrapPassword=admin \
+        --set bootstrapPassword=admin \ 
         --set ingress.tls.source=secret
       ```
 
       You can check to see if rancher was rolled out successfully or see the status of the deployment using the following commands.
 
       ```bash
+      # The opertaion could take some little time for rancher to be rolled out
       kubectl -n cattle-system rollout status deploy/rancher
       
       # It should show the same count for DESIRED and AVAILABLE.

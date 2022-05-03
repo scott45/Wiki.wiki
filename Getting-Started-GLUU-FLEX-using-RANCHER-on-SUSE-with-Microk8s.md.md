@@ -74,10 +74,6 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
    ```bash
    microk8s.enable dns registry ingress storage
 
-   # Allow running priviledged Pods (required by Rancher's `cattle-node-agent`)
-   sudo sh -c 'echo "--allow-privileged=true" >> /var/snap/microk8s/current/args/kube-apiserver'
-   sudo systemctl restart snap.microk8s.daemon-apiserver.service
-
    # set alias for microk8s kubectl
    sudo snap alias microk8s.kubectl kubectl
 

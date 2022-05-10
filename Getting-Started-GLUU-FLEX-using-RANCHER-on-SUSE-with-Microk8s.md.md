@@ -84,10 +84,10 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       microk8s kubectl get services
       ```
 
-4. Enable Microk8s services `dns`, `storage`, `registry` and `ingress`.
+4. Enable Microk8s services `dns`, `storage`, `ingress` and `registry`.
 
    ```bash
-   microk8s.enable dns registry ingress storage
+   microk8s.enable dns registry storage ingress
 
    # set alias for microk8s kubectl
    sudo snap alias microk8s.kubectl kubectl
@@ -105,7 +105,6 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 6. Map the ip of your SUSE VM with domain `rancher.my.org` that we're using in `/etc/hosts`. For example, Run `sudo vim /etc/hosts` on the terminal and add the following mapping.
    
    ```
-   .....
    3.65.27.95 rancher.my.org
    ```
 
@@ -120,21 +119,16 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
   Option B: Bring Your Own Certificate, Self-signed
   Option C: Bring Your Own Certificate, Signed by a Recognized CA
 
-  We are going to look at option B in this tutorial.
-
-  For more details, please refer to the [official docs](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/single-node-docker/)
+  We are going to look at option A in this tutorial.
   ```
 
-  7. In this step, we generate our own CA signed certificate for our example domain `rancher.my.org`. The Rancher management server is designed to be secure by default and requires SSL/TLS configuration. 
+  7. In this step, we configure ssl termination on our example domain `rancher.my.org`. We are going to install cert-manager into the cluster. Rancher utilizes cert-manager to issue and maintain its certificates
 
-      ```bash
-      # namespace to install rancher in. this should always be `cattle-system`
-      kubectl create ns cattle-system
+     Follow [this link](https://rancher.com/docs/rancher/v2.5/en/installation/install-rancher-on-k8s/#4-install-cert-manager) to install cert- 
+     manager in the cluster
 
-      openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt -subj "/CN=rancher.my.org/O=rancher.my.org"
-
-      kubectl create secret tls secret --key tls.key --cert tls.crt -n cattle-system
-      ```
+     Verify cert-manager is deployed correctly `kubectl get pods --namespace cert-manager`
+     
 
   8. After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
 
@@ -145,12 +139,10 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 
       # Finally, install rancher in the cluster. the name of the Rancher installation in the cattle-system namespace should always be rancher
-      # here providing password `admin` for logging in to the rancher UI
       helm install rancher rancher-stable/rancher \
         --namespace cattle-system \
         --set hostname=rancher.my.org \
-        --set bootstrapPassword=admin \ 
-        --set ingress.tls.source=secret
+        --set replicas=3
       ```
 
       You can check to see if rancher was rolled out successfully or see the status of the deployment using the following commands.

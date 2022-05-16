@@ -74,7 +74,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       sudo systemctl enable --now snapd.apparmor
 
       # Install MicroK8s
-      sudo snap install microk8s --classic --channel=1.21
+      sudo snap install microk8s --classic --channel=1.19
       sudo usermod -a -G microk8s $USER
       sudo chown -f -R $USER ~/.kube
       su - $USER
@@ -87,13 +87,17 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 4. Enable Microk8s services `dns`, `storage`, `ingress` and `registry`.
 
    ```bash
-   microk8s.enable dns dashboard registry storage ingress helm3
+   microk8s.enable dns dashboard storage ingress helm3
 
    # set alias for microk8s kubectl
    sudo snap alias microk8s.kubectl kubectl
 
    # Place kube config in root location. This is for demo purposes only
    microk8s.config > ~/.kube/config
+
+   # Allow running priviledged Pods (required by Rancher's `cattle-node-agent`)
+   sudo sh -c 'echo "--allow-privileged=true" >> /var/snap/microk8s/current/args/kube-apiserver'
+   sudo systemctl restart snap.microk8s.daemon-apiserver.service
    ```
 
 5. Install [Helm](https://helm.sh/docs/intro/install/). Run the command listed in the [snap section](https://helm.sh/docs/intro/install/#from-snap)
@@ -127,23 +131,44 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
      Follow [this link](https://rancher.com/docs/rancher/v2.5/en/installation/install-rancher-on-k8s/#4-install-cert-manager) to install cert- 
      manager in the cluster
 
-     Verify cert-manager is deployed correctly `kubectl get pods --namespace cert-manager`
+     ```bash
+     # Install cert-manager user by Rancher
+     helm repo add jetstack https://charts.jetstack.io
+
+     kubectl apply -f https://raw.githubusercontent.com/jetstack/cert-manager/release-0.9/deploy/manifests/00-crds.yaml
+
+     kubectl create namespace cert-manager
+
+     kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true
+
+     helm install cert-manager --namespace cert-manager --version v0.9.1 jetstack/cert-manager
+     ```
+
+     You can check to see if the deployment using the following commands.
+
+     ```bash
+      
+     # It should show the same count for DESIRED and AVAILABLE.
+     kubectl get pods -n cert-manager
+     ```
      
 
-  8. After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm. Note the option `ingress.tls.source=secret` which shows configuration of certificates from files.
+  8. After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm.
 
-      For example, we run the following commands in this tutorial to install rancher. 
+      For example, we run the following commands in this tutorial to install rancher.
 
       ```bash
-      # add repo that contains charts to install rancher
-      helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
+       # Install stable Rancher
+       kubectl create namespace cattle-system
 
-      # Finally, install rancher in the cluster. the name of the Rancher installation in the cattle-system namespace should always be rancher
-      helm install rancher rancher-stable/rancher \
-        --namespace cattle-system \
-        --set hostname=rancher.my.org \
-        --set replicas=3
-      ```
+       microk8s.kubectl label namespace cattle-system cattle-system.k8s.io/disable-validation=true
+
+       helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
+
+       helm repo update
+
+       helm install rancher rancher-stable/rancher   --namespace cattle-system   --set hostname=rancher.my.org   --set bootstrapPassword=admin  --set replicas=1
+       ```
 
       You can check to see if rancher was rolled out successfully or see the status of the deployment using the following commands.
 
@@ -157,41 +182,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
 ### Accessing the Rancher UI and Logging in.
   
-9. Follow the following steps to acccess the rancher UI in the browser.
-
-    To use Microk8s ingress that we enabled in the earlier steps, add an ingress to get immediate access to the rancher UI. 
-
-      ```
-      cat << EOF | kubectl apply -f -
-      apiVersion: networking.k8s.io/v1
-      kind: Ingress
-      metadata:
-        name: rancher
-        namespace: cattle-system
-        annotations:
-          kubernetes.io/ingress.class: public
-          nginx.ingress.kubernetes.io/ssl-redirect: "false"
-          nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
-      spec:
-        tls:
-          - hosts:
-              - "rancher.my.org"
-            secretName: secret
-        rules:
-          - host: "rancher.my.org"
-            http:
-              paths:
-                - path: /
-                  pathType: Prefix
-                  backend:
-                    service:
-                      name: rancher
-                      port:
-                        number: 80
-      EOF
-      ```
-
-    After, go to the browser and open `https://rancher.my.org` that you already mapped to the IP running SUSE in `/etc/hosts`
+9. After, go to the browser and open `https://rancher.my.org` after you have mapped to the IP running SUSE in `/etc/hosts`
 
 10. Open https://rancher.my.org in a browser and log in with the username `admin` and the password you'll get after running a few provided commands when you access the UI. 
 If you are logging into Rancher for the first time, you'll need to enter just the provided password. Rancher will then ask you to reset your current password.

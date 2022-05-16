@@ -174,7 +174,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       # The opertaion could take some little time for rancher to be rolled out
       kubectl -n cattle-system rollout status deploy/rancher
       
-      # It should show the same count for DESIRED and AVAILABLE.
+      # Should show 1/1.
       kubectl -n cattle-system get deploy rancher
       ```
 

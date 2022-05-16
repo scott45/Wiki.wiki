@@ -147,11 +147,9 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
      You can check to see if the deployment using the following commands.
 
      ```bash
-      
-     # It should show the same count for DESIRED and AVAILABLE.
+     # All 3 should show 1/1.
      kubectl get pods -n cert-manager
      ```
-     
 
   8. After generating the self signed certificate, follow these [instructions](https://rancher.com/docs/rancher/v2.6/en/installation/other-installation-methods/air-gap/install-rancher/#4-install-rancher) to install Rancher with Helm.
 
@@ -167,7 +165,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
        helm repo update
 
-       helm install rancher rancher-stable/rancher   --namespace cattle-system   --set hostname=rancher.my.org   --set bootstrapPassword=admin  --set replicas=1
+       helm install rancher rancher-stable/rancher  --namespace cattle-system  --set hostname=rancher.my.org  --set bootstrapPassword=admin  --set replicas=1
        ```
 
       You can check to see if rancher was rolled out successfully or see the status of the deployment using the following commands.
@@ -182,10 +180,9 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 
 ### Accessing the Rancher UI and Logging in.
   
-9. After, go to the browser and open `https://rancher.my.org` after you have mapped to the IP running SUSE in `/etc/hosts`
+9. After, go to the browser and open `https://rancher.my.org` after you have mapped to the IP running SUSE in `/etc/hosts`. 
 
-10. Open https://rancher.my.org in a browser and log in with the username `admin` and the password you'll get after running a few provided commands when you access the UI. 
-If you are logging into Rancher for the first time, you'll need to enter just the provided password. Rancher will then ask you to reset your current password.
+10. Open https://rancher.my.org in a browser. Rancher will then ask you to reset your current password or use a randomly provided password. Also be sure to check the box and agree to terms and conditions before clicking continue.
 
 11. Next you'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Navigate to that cluster to go to the dashboard.
 

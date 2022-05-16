@@ -87,7 +87,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 4. Enable Microk8s services `dns`, `storage`, `ingress` and `registry`.
 
    ```bash
-   microk8s.enable dns registry storage ingress
+   microk8s.enable dns dashboard registry storage ingress helm3
 
    # set alias for microk8s kubectl
    sudo snap alias microk8s.kubectl kubectl

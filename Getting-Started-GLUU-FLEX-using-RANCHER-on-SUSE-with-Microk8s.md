@@ -175,11 +175,13 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
 11. Install NGINX-Ingress 
 
     - Open a kubectl shell from the top right navigationl menue `>_`. 
-    - kubectl create ns ingress-nginx
-    - helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-    - helm repo add stable https://charts.helm.sh/stable
-    - helm repo update
-    - helm install nginx ingress-nginx/ingress-nginx --namespace=ingress-nginx
+    ```bash
+    kubectl create ns ingress-nginx
+    helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+    helm repo add stable https://charts.helm.sh/stable
+    helm repo update
+    helm install nginx ingress-nginx/ingress-nginx --namespace=ingress-nginx
+    ```
 
 12. [OPTIONAL; IF USING SQL] To install a quick setup with `MySQl` as the backend, you need to either provide the connection parameters to a fresh setup or follow the below instructions for a test setup :
 

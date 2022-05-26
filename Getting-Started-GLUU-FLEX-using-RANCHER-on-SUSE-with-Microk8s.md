@@ -151,7 +151,8 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
       helm install rancher rancher-latest/rancher \
         --namespace cattle-system \
         --set hostname=rancher.my.org \
-        --set bootstrapPassword=admin
+        --set bootstrapPassword=admin \
+        --set ingress.tls.source=secret
       ```
 
       You can check to see if rancher was rolled out successfully or see the status of the deployment using the following commands.

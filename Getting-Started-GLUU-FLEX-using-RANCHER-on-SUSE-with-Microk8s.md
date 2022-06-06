@@ -198,7 +198,8 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
     - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
     - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed mysql. For us that would be `Test1234#`.
     - Click on the next section labeled `NGINX` and enable all the endpoints.
-    - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
+    - Enable Casa and the Admin UI. Navigate to Optional Services and check the Enable casa and boolean flag to enable admin UI. 
+    - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
     - Click on `Install` on the bottom right of the window
 
 13. [OPTIONAL; IF USING OPENDJ]:

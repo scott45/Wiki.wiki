@@ -198,7 +198,7 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
     - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
     - only change `SQL database host uri` to `my-release-mysql.gluu.svc.cluster.local`, `SQL database username` to `root` and `SQL password` to the password you chose when you installed mysql. For us that would be `Test1234#`.
     - Click on the next section labeled `NGINX` and enable all the endpoints.
-    - Enable Casa and the Admin UI. Navigate to Optional Services and check the Enable casa and boolean flag to enable admin UI. 
+    - Enable Casa and the Admin UI. Navigate to Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes. 
     - You may also customize the settings for the Flex installation like. Specifically `Optional Services` from where you can enable different services like ClientApi and Jackrabbit.
     - Click on `Install` on the bottom right of the window
 
@@ -208,12 +208,15 @@ For this quick start we will use a [single node Kubernetes (microk8s)](https://r
     - Place `gluu` as the `Namespace` then click on `Next` on the right side of the window. Note that to install the app into a new namespace enter it's name in the Namespace field and select it.
     - On the `Edit Options` tab which is the first one highlighted click on `Persistence`.
     - Change the `Gluu Persistence backend` to `ldap` and `Enable installation of OpenDJ`.
+    - Enable Casa and the Admin UI. Navigate to Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes.
     - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
     - Click on `Install` on the bottom right of the window
 
 ### Accessing the Setup.
 
-14. In order to access the setup from a browser or another VM, the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu. 
+14. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Search for the gluu chart -> Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
+
+15. In order to access the setup from a browser or another VM, the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu. 
     - Go to the browser, open and log in to `https://demoexample.gluu.org` if it's the domain you used in the setup.
     - Try accessing some gluus endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration`
 

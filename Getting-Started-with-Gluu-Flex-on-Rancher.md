@@ -24,7 +24,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 ## Summary of steps:
 
-1. Access the Rancher UI and Logging in.
+1. Go to the Rancher UI and Log in.
   
 2. You'll see the Rancher home page with a list of existing clusters. By default, the name of the newly created cluster would be `local`. Navigate to that cluster to go to the dashboard.
 
@@ -60,18 +60,26 @@ This guide is intended as a quick start guide for the new users, it will help wi
     - You may also customize the settings for the Flex installation. Specifically `Optional Services` from where you can enable different services.
     - Click on `Install` on the bottom right of the window
 
-### Accessing the Setup.
-
 6. NOTE: To enable `Casa` and `Admin Ui` after having deployed the first time, go to the rancher UI -> Apps -> Search for the gluu chart -> Upgrade -> Optional Services and check the `Enable casa` and `boolean flag to enable admin UI` boxes and click Update.
 
-7. In order to access the setup from a browser or another VM, the ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu. 
-    - Go to the browser, open and log in to `https://demoexample.gluu.org` if it's the domain you used in the setup.
-    - Try accessing some gluus endpoints like `https://demoexample.gluu.org/.well-known/openid-configuration`
+### Accessing the Setup.
 
-<!--- [Demonstrate a key functionality (include console commands or focused screenshots).  Be detailed enough for reader to follow the steps.] -->
+The different gluu flex components like `casa`, `admin ui`, `scim`, `auth server`, etc can be viewed by navigating through the Rancher UI. Go to workloads and see the running pods, Go under service discovery and checkout the ingresses and services. All should be in a healthy and running state. 
 
-# Demonstration 
+7. In order to access the setup from a browser or another VM, we need to change the ingress class annotation from `kubernetes.io/ingress.class: nginx` to `kubernetes.io/ingress.class: public` E.g For the specific component you want to access publicly in the browser;
+    - Navigate to through the rancher UI to `Service Discovery` -> `Ingresses`
+    - Choose the name of the ingress for a component that points to a certain target / url e.g `gluu-nginx-ingress-fido2-configuration` for fido 
+    - Click on the three dots in the top right corner 
+    - Click on `Edit Yaml `
+    - On line 6, change the `kubernetes.io/ingress.class` annotation value from `nginx` to `public`
+    - Click `Save`.
 
-<!--- [Restate the motivation, summarize what was covered, suggest next steps.] -->
+8. The ip of the SUSE vm need to get mapped inside `/etc/hosts` with the domain chosen for gluu, e. if it's the domain you used in the setup is demoexample.gluu.org, 
 
-# Summary 
+    ```3.65.27.95 demoexample.gluu.org```
+
+9. Go to the browser and try accessing some gluus endpoints like `https://demoexample.gluu.org/.well-known/fido2-configuration` that we worked with in this example. You should get a similar response like the one below;
+
+```{"version":"1.1","issuer":"https://demoexample.gluu.org","attestation":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/attestation","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/attestation/result"},"assertion":{"base_path":"https://demoexample.gluu.org/jans-fido2/restv1/assertion","options_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/options","result_enpoint":"https://demoexample.gluu.org/jans-fido2/restv1/assertion/result"}}```
+
+10. You can do the same for every ingress of each component that you want to access publicly from the browser. 

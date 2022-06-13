@@ -20,7 +20,7 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 ## Prerequisites for Installation 
 
-- Rancher already setup and a cluster provisioned
+- Rancher already setup and a cluster provisioned. Follow [this link](https://rancher.com/docs/rancher/v2.6/en/installation/install-rancher-on-k8s/) to install rancher 
 
 ## Summary of steps:
 

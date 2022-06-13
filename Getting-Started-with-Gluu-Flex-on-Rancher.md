@@ -18,11 +18,11 @@ This guide is intended as a quick start guide for the new users, it will help wi
 
 <!--- [Provide an overview of the minimum viable architecture with hints or guidance for upscaling to fully-supported, enterprise deployment.  Include relevant images.] -->
 
-# Prerequisites for Installation 
+## Prerequisites for Installation 
 
-> Rancher already setup and a cluster provisioned
+- Rancher already setup and a cluster provisioned
 
-**Summary of steps**:
+## Summary of steps:
 
 1. Access the Rancher UI and Logging in.
   

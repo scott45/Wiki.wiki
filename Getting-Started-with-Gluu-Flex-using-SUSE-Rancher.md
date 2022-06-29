@@ -96,17 +96,15 @@ Kindly note that you can also access those endpoints via curl command.
 
 jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface that makes it easier to understand how to use Gluu Server through the Interactive Mode.
 
-Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans-config-api) to perform various operations. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API. The client ID (id) and the encrypted client secret is stored in the config.ini file of jans-cli.
-
 The cli can be installed either locally or it can also be deployed on a server.
 
 1. Download [jans-cli.pyz](https://github.com/JanssenProject/jans-cli/releases). This package can be built [manually](https://github.com/JanssenProject/jans/tree/main/jans-cli#build-jans-clipyz-manually)
 
-2. Get a client and its associated password. Here, we will use the client id and secret created for config-api. Open a kubectl shell from the top right navigation menu `>_` and run the following commands
+2. Get a client and its associated password (jans role based client). Here, we will use the client id and secret created for the setup. Open a kubectl shell from the top right navigation menu `>_` and run the following commands
 
-    ```TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"jca_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')```
+    ```TESTCLIENT=$(kubectl get cm cn -o json -n gluu | grep '"role_based_client_id":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]')```
 
-    ```TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"jca_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)```
+    ```TESTCLIENTSECRET=$(kubectl get secret cn -o json -n gluu | grep '"role_based_client_pw":' | sed -e 's#.*:\(\)#\1#' | tr -d '"' | tr -d "," | tr -d '[:space:]' | base64 -d)```
 
 3. In the same open kubectl shell, Print and save the values of the test client and test client secret
 
@@ -120,7 +118,7 @@ The cli can be installed either locally or it can also be deployed on a server.
 
     Note that the config values are stored in `$Home/.config/jans-cli.ini`. You can edit that file directly to fill in the values, or you can supply them with the command as shown below.
 
-    ```python3 config-cli.pyz --host rancher.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
+    ```python3 config-cli.pyz --host demoexample.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
 
 5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line.
    

@@ -116,7 +116,11 @@ The cli can be installed either locally or it can also be deployed on a server.
 
 4. From where you installed it, run the `jans-cli` and try it out
 
-    ```python3 jans-cli-linux-amd64.pyz --host rancher.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
+    ```./config-cli.pyz``` 
+
+    Note that the config values are stored in `$Home/.config/jans-cli.ini`. You can edit that file directly to fill in the values, or you can supply them with the command as shown below.
+
+    ```python3 config-cli.pyz --host rancher.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
 
 5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line.
    

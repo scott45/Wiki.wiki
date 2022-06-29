@@ -116,7 +116,7 @@ The cli can be installed either locally or it can also be deployed on a server.
 
 4. From where you installed it, run the `jans-cli` and try it out
 
-    ```python3 jans-cli-linux-amd64.pyz --host rancher.gluu.org --client-id $TESTCLIENT --client_secret $TESTCLIENTSECRET```
+    ```python3 jans-cli-linux-amd64.pyz --host rancher.gluu.org --client-id TESTCLIENT_VALUE --client_secret TESTCLIENTSECRET_VALUE```
 
 5. Please, follow this [link](https://github.com/JanssenProject/jans/blob/main/docs/user/using-jans-cli) to read the jans-cli docs for a better understanding of the Janssen Command-Line.
    
@@ -174,7 +174,7 @@ Valid Redirect URI | https://rancher.gluu.org/v1-saml/keycloak/saml/acs
 All other settings ON/OFF | OFF
 -- | --
 
-3. Click on the new SANL client and go ahead to create mappers to expose the users field. Navigate to `clients` -> `Mappers` -> `Builtin Protocol Mappers`. Check the boxes and click `Add selected`
+3. Click on the new SAML client and go ahead to create mappers to expose the users field. Navigate to `clients` -> `Mappers` -> `Builtin Protocol Mappers`. Check the boxes and click `Add selected`
 
 4. Next, create a new `Group list` mapper to link a user's groups to the member attribute. Navigate to `clients` -> `Mappers` -> `Create Protocol Mappers`. Set `SAML Attribute NameFormat` -> `Basic`. Set `Single Group Attribute` and `Full group path` to `ON`. Finally click `Save`
 

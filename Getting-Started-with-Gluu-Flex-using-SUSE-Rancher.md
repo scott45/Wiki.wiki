@@ -94,7 +94,7 @@ Kindly note that you can also access those endpoints via curl command.
 
 ## Server Configuration with the Jans-cli.
 
-jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface and command-line options that makes it easier to understand how to use Gluu Server through the Interactive Mode.
+jans-cli is a Command Line Interface for Gluu Configuration. It also has menu-driven interface that makes it easier to understand how to use Gluu Server through the Interactive Mode.
 
 Jans-cli calls the [Jans Config API](https://github.com/JanssenProject/jans-config-api) to perform various operations. During Janssen installation, the installer creates a client to use Jans Config API. Jans-cli uses this client to call Jans Config API. The client ID (id) and the encrypted client secret is stored in the config.ini file of jans-cli.
 
